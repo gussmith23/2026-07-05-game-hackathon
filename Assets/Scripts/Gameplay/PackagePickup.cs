@@ -26,6 +26,5 @@ public class PackagePickup : MonoBehaviour
 
         carrier.Pickup();
         (packageRoot != null ? packageRoot : gameObject).SetActive(false);
-        FindFirstObjectByType<WeatherController>()?.StartStorm();
     }
 }
