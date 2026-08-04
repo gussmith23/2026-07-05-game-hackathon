@@ -6,6 +6,17 @@ enum HouseState { Outside, Inside, OnRoof }
 public class House : MonoBehaviour
 {
     public GameObject interiorVisual;
+
+    // The exterior box's front wall (House/HouseBox/Front) -- the one face that cuts away
+    // while the player is inside, giving a dollhouse view into interiorVisual. The other four
+    // box faces (back/top/bottom/left) stay put always, since only the walls the player is
+    // looking through or walking out of need to disappear.
+    public GameObject frontFace;
+
+    // The right wall (House/HouseBox/Right) -- also cut away while inside, since exitReachX
+    // has the player walk out through this same side.
+    public GameObject rightFace;
+
     public Rect interiorBounds;
     public Vector3 roofPosition;
     public Vector2 roofHorizontalClamp;
@@ -43,7 +54,8 @@ public class House : MonoBehaviour
     void EnterHouse(GameObject player)
     {
         state = HouseState.Inside;
-        GetComponent<MeshRenderer>().enabled = false;
+        frontFace.SetActive(false);
+        rightFace.SetActive(false);
         interiorVisual.SetActive(true);
 
         // Appear just inside whichever wall the player approached from, at the same height,
@@ -64,7 +76,8 @@ public class House : MonoBehaviour
         if (state != HouseState.Inside) return;
 
         state = HouseState.OnRoof;
-        GetComponent<MeshRenderer>().enabled = true;
+        frontFace.SetActive(true);
+        rightFace.SetActive(true);
         interiorVisual.SetActive(false);
 
         player.transform.position = roofPosition;
@@ -81,7 +94,8 @@ public class House : MonoBehaviour
         if (state != HouseState.OnRoof) return;
 
         state = HouseState.Inside;
-        GetComponent<MeshRenderer>().enabled = false;
+        frontFace.SetActive(false);
+        rightFace.SetActive(false);
         interiorVisual.SetActive(true);
 
         player.transform.position = returnInsidePosition;
@@ -94,7 +108,8 @@ public class House : MonoBehaviour
     void ExitOutside(GameObject player)
     {
         state = HouseState.Outside;
-        GetComponent<MeshRenderer>().enabled = true;
+        frontFace.SetActive(true);
+        rightFace.SetActive(true);
         interiorVisual.SetActive(false);
 
         // Keep whatever X they naturally walked out to; only snap Y back down to normal
