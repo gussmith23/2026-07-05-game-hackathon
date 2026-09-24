@@ -16,6 +16,26 @@ public class GroundPlayerController : MonoBehaviour
     Animator animator;
     Transform modelTransform;
 
+    // There's no actual climbing animation -- Ladder/LadderTop teleport the player straight
+    // to the roof/inside position. Without this, held movement keys would carry straight
+    // through the teleport, making the "climb" look like an instant slide. Freezing input
+    // briefly at the moment of transition reads as a beat spent climbing instead.
+    bool inputLocked;
+
+    public void LockInput(float duration)
+    {
+        StopAllCoroutines();
+        StartCoroutine(LockInputRoutine(duration));
+    }
+
+    System.Collections.IEnumerator LockInputRoutine(float duration)
+    {
+        inputLocked = true;
+        if (animator != null) animator.SetBool("IsMoving", false);
+        yield return new WaitForSeconds(duration);
+        inputLocked = false;
+    }
+
     void Start()
     {
         groundY = transform.position.y;
@@ -36,6 +56,8 @@ public class GroundPlayerController : MonoBehaviour
 
     void Update()
     {
+        if (inputLocked) return;
+
         var kb = Keyboard.current;
         if (kb == null) return;
 

@@ -28,6 +28,10 @@ public class House : MonoBehaviour
     public float exitReachX;
     public float outsideGroundY = -4.4f;
 
+    // Ladder/LadderTop teleport the player instantly (no climb animation exists), so this is
+    // a brief input freeze at the moment of transition to sell the beat of climbing.
+    public float climbFreezeDuration = 0.4f;
+
     HouseState state = HouseState.Outside;
 
     public event System.Action<GameObject> PlayerReachedRoof;
@@ -85,6 +89,7 @@ public class House : MonoBehaviour
         var controller = player.GetComponent<GroundPlayerController>();
         controller?.SetIndoorBounds(null);
         controller?.SetHorizontalClamp(roofHorizontalClamp);
+        controller?.LockInput(climbFreezeDuration);
 
         PlayerReachedRoof?.Invoke(player);
     }
@@ -103,6 +108,7 @@ public class House : MonoBehaviour
         var controller = player.GetComponent<GroundPlayerController>();
         controller?.SetHorizontalClamp(null);
         controller?.SetIndoorBounds(MovementBounds);
+        controller?.LockInput(climbFreezeDuration);
     }
 
     void ExitOutside(GameObject player)
