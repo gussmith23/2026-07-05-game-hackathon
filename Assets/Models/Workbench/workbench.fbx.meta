@@ -3,7 +3,27 @@ guid: 7d00e39679afa400d928bebf43777780
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: beaker
+    second: {fileID: 2100000, guid: 65ac1ff1fd5814eb88029d5937e60f9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bench
+    second: {fileID: 2100000, guid: 5ddbc78c5c54049bcaa9a0bc9d078af4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: flask
+    second: {fileID: 2100000, guid: 096c849b223214993a13e455e2639582, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wrench
+    second: {fileID: 2100000, guid: a8cd83e7a00e64171a3ea7e6b5d4da29, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
