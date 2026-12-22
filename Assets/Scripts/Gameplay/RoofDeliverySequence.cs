@@ -23,7 +23,7 @@ public class RoofDeliverySequence : MonoBehaviour
     {
         if (hasTriggered) return;
         hasTriggered = true;
-        FindFirstObjectByType<WeatherController>()?.StartStorm();
+        FindAnyObjectByType<WeatherController>()?.StartStorm();
         StartCoroutine(Deliver());
     }
 

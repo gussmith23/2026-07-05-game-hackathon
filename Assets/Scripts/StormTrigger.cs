@@ -14,7 +14,7 @@ public class StormTrigger : MonoBehaviour
 
     private void Reset()
     {
-        weather = FindFirstObjectByType<WeatherController>();
+        weather = FindAnyObjectByType<WeatherController>();
     }
 
     private void Update()

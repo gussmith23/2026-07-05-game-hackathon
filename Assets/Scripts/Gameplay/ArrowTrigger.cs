@@ -23,7 +23,7 @@ public class ArrowTrigger : MonoBehaviour
 
         yield return new WaitForSeconds(delayBeforeLaunch);
 
-        FindFirstObjectByType<WeatherController>()?.EndStorm();
+        FindAnyObjectByType<WeatherController>()?.EndStorm();
         placedRocket.GetComponent<RocketFlight>().Launch();
     }
 }
