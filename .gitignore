@@ -69,3 +69,6 @@ crashlytics-build.properties
 .DS_Store
 
 .vscode/
+
+# Claude Code per-user settings
+.claude/settings.local.json

@@ -32,8 +32,9 @@ could just be authored/baked in instead.
   `Assets/Editor/`. Their job is to produce data; once that data is committed in
   the scene/asset files, the script itself has no ongoing purpose and is just
   noise (or a hazard, if it's the kind that wipes/rebuilds a scene from scratch).
-- Coplay's `execute_script` tool will run a `.cs` file from **any path**, not just
-  files tracked by the Unity project — it compiles on the fly. Prefer keeping
+- The Unity CLI's `unity command script run --file <path>` (and the Unity MCP's
+  `script_run` tool) will compile and run a `.cs` file from **outside `Assets/`** —
+  in memory, with no asset import or domain reload. Prefer keeping
   disposable/one-off tooling scripts outside the repo (a scratch directory ignored
   via `.git/info/exclude`, not the shared `.gitignore`) so they never need to be
   committed or reviewed by anyone else, and clean them up once their result is
@@ -47,17 +48,17 @@ could just be authored/baked in instead.
   re-running it will silently discard manual changes (moved/resized objects, added
   GameObjects) with no warning.
 
-## Coplay-specific quirks observed
+## Editor tooling: Unity CLI / Unity MCP
 
-- `save_scene` has occasionally written a duplicate `.unity` file to `Assets/`
-  (project root) instead of the scene's real path — check for and delete stray
-  root-level scene files after using it, then reopen the canonical scene.
+- The Editor is driven through Unity's Pipeline package (`com.unity.pipeline`) via
+  the `unity` CLI (`unity status`, `unity command ...`) or the Unity MCP server.
+  After a `Packages/manifest.json` change the Editor only re-resolves packages
+  once its window regains focus.
+- `com.unity.cloud.gltfast` is a direct dependency on purpose: it is the importer
+  for the `.glb`/`.gltf` models under `Assets/Models/`. Removing it breaks them.
 - If the project's Active Input Handling is set to "Input System Package" only,
   the legacy `UnityEngine.Input` class throws at runtime. Use
   `UnityEngine.InputSystem.Keyboard.current` etc. instead.
-- `check_compile_errors` / `open_scene` occasionally return a transient error
-  immediately after a Play-mode stop/start or heavy script changes; check editor
-  state and retry once before treating it as a real failure.
 
 ## Unity `.gitignore` basics
 
