@@ -8,7 +8,11 @@ public class RoofDeliverySequence : MonoBehaviour
     public GameObject package;
     public Vector3 packageRestPosition;
     public float delayBeforeDelivery = 2f;
-    public float truckTravelDuration = 2f;
+    public float truckTravelDuration = 3f;
+    [Tooltip("After the throw the truck carries on and leaves the view at this X.")]
+    public float truckExitX = 13f;
+    public string stormPhase = "Storm";
+    public float stormSkyBlendDuration = 8f;
     public float throwHeightOffset = 1.5f;
     public float throwSettleDuration = 1.5f;
 
@@ -24,6 +28,7 @@ public class RoofDeliverySequence : MonoBehaviour
         if (hasTriggered) return;
         hasTriggered = true;
         FindAnyObjectByType<WeatherController>()?.StartStorm();
+        FindAnyObjectByType<TimeOfDay>()?.BlendTo(stormPhase, stormSkyBlendDuration);
         StartCoroutine(Deliver());
     }
 
@@ -31,22 +36,23 @@ public class RoofDeliverySequence : MonoBehaviour
     {
         yield return new WaitForSeconds(delayBeforeDelivery);
 
-        // Facing whichever way it exited after the intro, so it drives in nose-first
-        // for this second appearance instead of arriving in reverse.
-        truck.transform.Rotate(0f, 180f, 0f);
+        // It left nose-first after the intro, so turn it round (off-screen) to drive back in.
+        var drive = truck.GetComponent<TruckSuspension>();
+        // If the player got up here very quickly the truck may still be on its way out.
+        yield return StartCoroutine(drive.DriveToX(truck.transform.position.x, 0f));
+        drive.TurnAround();
 
-        var truckBlock = truck.GetComponent<PlaceholderBlock>();
-        Vector3 truckRestPos = truck.transform.position;
-        Vector3 truckStopPos = new Vector3(packageRestPosition.x, truckRestPos.y, truckRestPos.z);
+        yield return StartCoroutine(drive.DriveToX(packageRestPosition.x, truckTravelDuration));
 
-        yield return StartCoroutine(truckBlock.MoveRoutine(truckStopPos, truckTravelDuration));
-
+        // Tossed from the truck (out on the road) across to the plane the player walks on.
         var packageThrow = package.GetComponent<PackageThrow>();
-        Vector3 throwOrigin = truckStopPos + new Vector3(0f, throwHeightOffset, 0f);
+        Vector3 throwOrigin = truck.transform.position + new Vector3(0f, throwHeightOffset, 0f);
         package.SetActive(true);
-        packageThrow.Throw(throwOrigin);
+        packageThrow.Throw(throwOrigin, packageRestPosition.z);
+
         yield return new WaitForSeconds(throwSettleDuration);
 
-        yield return StartCoroutine(truckBlock.MoveRoutine(truckRestPos, truckTravelDuration));
+        // Carries on the way it was going and leaves on the far side.
+        yield return StartCoroutine(drive.DriveToX(truckExitX, truckTravelDuration));
     }
 }

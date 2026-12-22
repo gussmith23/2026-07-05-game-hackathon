@@ -22,7 +22,10 @@ public class PackageThrow : MonoBehaviour
         rb.isKinematic = true;
     }
 
-    public void Throw(Vector3 fromPosition)
+    public float approxFlightTime = 1.1f;
+
+    // landZ: the depth the package should come down at (the thrower may stand nearer the camera).
+    public void Throw(Vector3 fromPosition, float landZ)
     {
         transform.position = fromPosition;
         transform.rotation = Quaternion.identity;
@@ -33,7 +36,9 @@ public class PackageThrow : MonoBehaviour
         float direction = Random.value < 0.5f ? 1f : -1f;
         float angle = Random.Range(minThrowAngle, maxThrowAngle) * Mathf.Deg2Rad;
         float speed = Random.Range(minThrowSpeed, maxThrowSpeed);
-        rb.linearVelocity = new Vector3(Mathf.Cos(angle) * direction, Mathf.Sin(angle), 0f) * speed;
+        Vector3 velocity = new Vector3(Mathf.Cos(angle) * direction, Mathf.Sin(angle), 0f) * speed;
+        velocity.z = (landZ - fromPosition.z) / approxFlightTime;
+        rb.linearVelocity = velocity;
 
         rb.angularVelocity = Random.insideUnitSphere * Random.Range(minSpin, maxSpin) * Mathf.Deg2Rad;
     }

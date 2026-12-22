@@ -6,6 +6,8 @@ public class ArrowTrigger : MonoBehaviour
     public GameObject carriedRocketVisual;
     public GameObject placedRocket;
     public float delayBeforeLaunch = 2f;
+    public string clearSkyPhase = "Morning";
+    public float clearSkyBlendDuration = 10f;
 
     bool used;
 
@@ -24,6 +26,7 @@ public class ArrowTrigger : MonoBehaviour
         yield return new WaitForSeconds(delayBeforeLaunch);
 
         FindAnyObjectByType<WeatherController>()?.EndStorm();
+        FindAnyObjectByType<TimeOfDay>()?.BlendTo(clearSkyPhase, clearSkyBlendDuration);
         placedRocket.GetComponent<RocketFlight>().Launch();
     }
 }
