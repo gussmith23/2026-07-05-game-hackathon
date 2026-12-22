@@ -5,6 +5,8 @@ public class TruckIntroSequence : MonoBehaviour
 {
     public GameObject player;
     public DialogBox dialogBox;
+    public BalloonDialog balloon;
+    [TextArea] public string balloonText = "Well, here it is -- your home for the summer";
     public Vector3 truckStopPosition;
     public Vector3 truckExitPosition;
     public Vector3 playerDropPosition;
@@ -26,6 +28,9 @@ public class TruckIntroSequence : MonoBehaviour
 
         bool waiting = true;
         dialogBox.Show(dialogueText, () => waiting = false);
+        // The balloon appears at the same beat and rides away with the truck (not dismissed
+        // by the same key that advances the dialog).
+        if (balloon != null) balloon.Show(balloonText, null, false);
         yield return new WaitUntil(() => !waiting);
 
         if (player != null)
