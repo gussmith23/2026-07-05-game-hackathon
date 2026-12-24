@@ -1,0 +1,6 @@
+All three sounds here were generated for this project by a short script (noise and sine
+pulses); they are not recordings and carry no third-party licence.
+
+Shutter.wav   two short clicks
+Static.wav    filtered hiss with crackle, loops
+Crickets.wav  several pulsed-tone voices, loops
