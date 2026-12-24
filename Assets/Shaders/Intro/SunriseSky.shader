@@ -1,5 +1,5 @@
-// Skybox for the driving intro: horizon-to-zenith gradient with a sun disc and a wide warm glow
-// around it. The gradient carries on below the horizon line, because the curved-world bend drops
+// Skybox: horizon-to-zenith gradient with a sun disc and a wide warm glow around it, plus
+// optional stars for night. The gradient carries on below the horizon line, because the curved-world bend drops
 // the ground's visible horizon a few degrees below eye level.
 Shader "Intro/SunriseSky"
 {
@@ -17,6 +17,8 @@ Shader "Intro/SunriseSky"
         _GlowColor ("Glow Colour", Color) = (1.0, 0.55, 0.25, 1)
         _GlowPower ("Glow Tightness", Range(1, 64)) = 7
         _GlowAmount ("Glow Amount", Range(0, 3)) = 0.9
+        _StarAmount ("Star Amount", Range(0, 4)) = 0
+        _StarDensity ("Star Density", Range(20, 400)) = 140
     }
 
     SubShader
@@ -46,6 +48,8 @@ Shader "Intro/SunriseSky"
                 float _SunIntensity;
                 float _GlowPower;
                 float _GlowAmount;
+                float _StarAmount;
+                float _StarDensity;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; };
@@ -57,6 +61,26 @@ Shader "Intro/SunriseSky"
                 OUT.positionCS = TransformObjectToHClip(IN.positionOS.xyz);
                 OUT.dir = IN.positionOS.xyz;
                 return OUT;
+            }
+
+            float Hash31(float3 p)
+            {
+                p = frac(p * 0.1031);
+                p += dot(p, p.yzx + 33.33);
+                return frac((p.x + p.y) * p.z);
+            }
+
+            // One star per cell of a grid laid over the sky dome; most cells are empty.
+            float Stars(float3 dir)
+            {
+                float3 p = dir * _StarDensity;
+                float3 cell = floor(p);
+                float seed = Hash31(cell);
+                float3 offset = float3(Hash31(cell + 11.0), Hash31(cell + 23.0), Hash31(cell + 37.0)) - 0.5;
+                float d = length(frac(p) - 0.5 - offset * 0.6);
+                float star = smoothstep(0.09, 0.0, d) * step(0.93, seed);
+                float twinkle = 0.75 + 0.25 * sin(_Time.y * (1.0 + seed * 3.0) + seed * 40.0);
+                return star * twinkle * saturate(dir.y * 4.0 + 0.2);
             }
 
             float4 Frag(Varyings IN) : SV_Target
@@ -73,6 +97,7 @@ Shader "Intro/SunriseSky"
 
                 float disc = smoothstep(1.0 - _SunSize * _SunSize, 1.0 - _SunSize * _SunSize * 0.6, cosAngle);
                 sky += _SunColor.rgb * disc * _SunIntensity;
+                if (_StarAmount > 0.001) sky += Stars(dir) * _StarAmount;
                 return float4(sky, 1);
             }
             ENDHLSL

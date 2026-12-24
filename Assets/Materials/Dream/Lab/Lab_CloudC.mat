@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Lab_CloudC
+  m_Shader: {fileID: 4800000, guid: 6620b8d6257dd4b80bfa040cb7487636, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _NoiseTex:
+        m_Texture: {fileID: 11700000, guid: b03db6ac9b33c4bf8a093e33c74a8f65, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShapeTex:
+        m_Texture: {fileID: 11700000, guid: 2d0ea191f5546478db5b1ebd9ae46745, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Absorb: 0.03
+    - _Ambient: 1
+    - _Band: 6
+    - _BaseDark: 0.45
+    - _BaseY: 7.000001
+    - _Billow: 2.5
+    - _BillowAmount: 0.15
+    - _BillowScale: 0.025
+    - _BillowSpeed: 0.25
+    - _Crevice: 0.7
+    - _Density: 0.7
+    - _Drift: 1
+    - _EdgeSoft: 1.8
+    - _Forward: 0.25
+    - _Glow: 1
+    - _GlowAbsorb: 0.6
+    - _Occlusion: 0.85
+    - _RimAmount: 1.2
+    - _RimPower: 2.5
+    - _RoilTravel: 0.4
+    - _Scatter: 0.35
+    - _Shadow: 1
+    - _Steps: 72
+    - _ThinBoost: 0.8
+    - _TopY: 33.65615
+    - _Wisp: 2.2
+    - _WispScale: 0.075
+    - _Wrap: 0.45
+    m_Colors:
+    - _Albedo: {r: 0.95, g: 0.96, b: 1, a: 1}
+    - _LitColor: {r: 0.26, g: 0.29, b: 0.4, a: 1}
+    - _ModelSize: {r: 86, g: 28, b: 39.5, a: 0}
+    - _ShadeColor: {r: 0.03, g: 0.035, b: 0.059999965, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

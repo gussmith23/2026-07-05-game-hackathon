@@ -72,6 +72,31 @@ public class TreadmillWorld : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Lays the road out exactly as it is once the drive has arrived, without driving there.
+    /// For scenes that just take place at the house: run it once from the component's context
+    /// menu, save the scene, and leave this component disabled.
+    /// </summary>
+    [ContextMenu("Snap To Arrived Layout")]
+    public void SnapToArrived()
+    {
+        Transform home = chunks[0];
+        foreach (var chunk in chunks)
+            if (chunk.localPosition.z > home.localPosition.z) home = chunk;
+        float shift = home.localPosition.z - homeChunkRestZ;
+        float homeZ = home.localPosition.z;
+        float loopLength = chunkLength * chunks.Length;
+        foreach (var chunk in chunks)
+        {
+            if (Mathf.Abs(chunk.localPosition.z - (homeZ - chunkLength)) < 0.5f) HideChildren(chunk, hideOnChunkBeforeHome);
+            var p = chunk.localPosition;
+            p.z -= shift;
+            while (p.z < recycleBehindZ) p.z += loopLength;
+            chunk.localPosition = p;
+        }
+        HideChildren(home, hideOnHomeChunk);
+    }
+
     static void HideChildren(Transform chunk, string[] names)
     {
         foreach (var childName in names)

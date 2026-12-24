@@ -1,0 +1,12 @@
+Both recordings are CC0 (public domain dedication), from OpenGameArt.org. No attribution is
+required; the sources are recorded here for reference.
+
+RainLoop.ogg
+  "2.ogg" from "Rain (loopable)" by Ylmir -- rain recorded at a window, made to loop
+  https://opengameart.org/content/rain-loopable
+  Unedited.
+
+MetalImpact.wav
+  "bong1.wav" from "Metal Impact Sounds" by BMacZero
+  https://opengameart.org/content/metal-impact-sounds
+  Unedited (played back at a lower pitch in the scene).

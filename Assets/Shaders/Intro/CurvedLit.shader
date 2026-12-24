@@ -12,6 +12,7 @@ Shader "Intro/CurvedLit"
         _ShadowColor ("Shadow Tint", Color) = (0.42, 0.40, 0.62, 1)
         _RimColor ("Sun Rim Colour", Color) = (1.0, 0.62, 0.32, 1)
         _RimAmount ("Sun Rim Amount", Range(0, 2)) = 0.35
+        [HDR] _EmissionColor ("Emission", Color) = (0, 0, 0, 1)
         _Curvature ("Curvature (X: along world Z, Y: along world X)", Vector) = (0.0005, 0.0002, 0, 0)
         _CurveOrigin ("Unbent Point (world X, Z)", Vector) = (0, 0, 0, 0)
     }
@@ -32,6 +33,7 @@ Shader "Intro/CurvedLit"
             float4 _BaseColor;
             float4 _ShadowColor;
             float4 _RimColor;
+            float4 _EmissionColor;
             float4 _Curvature;
             float4 _CurveOrigin;
             float _VertexColorAmount;
@@ -49,6 +51,7 @@ Shader "Intro/CurvedLit"
             #pragma fragment Frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
 
@@ -99,14 +102,28 @@ Shader "Intro/CurvedLit"
                 float lit = ndl * light.shadowAttenuation;
 
                 // Shadowed side keeps a cool tint rather than going black: reads as dawn skylight.
-                float3 ambient = SampleSH(normalWS) + _ShadowColor.rgb * 0.35;
+                // The tint and the rim follow how much light there is, so a scene with almost no
+                // sun or moon really is dark (and they come back for an instant in a lightning flash).
+                float lightLevel = saturate(dot(light.color, float3(0.5, 0.5, 0.5)));
+                float3 ambient = SampleSH(normalWS) + _ShadowColor.rgb * 0.35 * lightLevel;
                 float3 color = albedo * (ambient + light.color * lit);
+
+                // Lamps, a fuse, a rocket's flame.
+                #if defined(_ADDITIONAL_LIGHTS)
+                uint lampCount = GetAdditionalLightsCount();
+                for (uint lampIndex = 0u; lampIndex < lampCount; lampIndex++)
+                {
+                    Light lamp = GetAdditionalLight(lampIndex, IN.positionWS);
+                    color += albedo * lamp.color * lamp.distanceAttenuation * saturate(dot(normalWS, lamp.direction) * 0.8 + 0.2);
+                }
+                #endif
 
                 // Warm rim on silhouettes facing the low sun.
                 float3 viewDirWS = normalize(GetWorldSpaceViewDir(IN.positionWS));
                 float rim = pow(1.0 - saturate(dot(viewDirWS, normalWS)), 3.0) * saturate(dot(-viewDirWS, light.direction) * 0.5 + 0.5);
-                color += _RimColor.rgb * rim * _RimAmount * light.shadowAttenuation;
+                color += _RimColor.rgb * rim * _RimAmount * light.shadowAttenuation * lightLevel;
 
+                color += _EmissionColor.rgb;
                 color = MixFog(color, IN.fogFactor);
                 return float4(color, 1);
             }

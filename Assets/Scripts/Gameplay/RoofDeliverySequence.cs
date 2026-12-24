@@ -25,7 +25,8 @@ public class RoofDeliverySequence : MonoBehaviour
 
     void OnPlayerReachedRoof(GameObject player)
     {
-        if (hasTriggered) return;
+        // Scenes without a delivery (no truck) just leave this switched off.
+        if (hasTriggered || !isActiveAndEnabled || truck == null) return;
         hasTriggered = true;
         FindAnyObjectByType<WeatherController>()?.StartStorm();
         FindAnyObjectByType<TimeOfDay>()?.BlendTo(stormPhase, stormSkyBlendDuration);

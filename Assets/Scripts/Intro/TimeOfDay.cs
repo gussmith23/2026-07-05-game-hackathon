@@ -28,6 +28,7 @@ public class TimeOfDay : MonoBehaviour
         public float sunIntensity = 4f;
         public Color glowColor = Color.white;
         public float glowAmount = 0.5f;
+        public float starAmount;
         [Header("Fog and ambient")]
         public Color fogColor = Color.white;
         public float fogDensity = 0.005f;
@@ -77,6 +78,7 @@ public class TimeOfDay : MonoBehaviour
         float fromSunIntensity = runtimeSky.GetFloat("_SunIntensity");
         Color fromGlow = runtimeSky.GetColor("_GlowColor");
         float fromGlowAmount = runtimeSky.GetFloat("_GlowAmount");
+        float fromStars = runtimeSky.GetFloat("_StarAmount");
         Color fromFog = RenderSettings.fogColor;
         float fromFogDensity = RenderSettings.fogDensity;
         Color fromSky = RenderSettings.ambientSkyColor;
@@ -106,6 +108,7 @@ public class TimeOfDay : MonoBehaviour
             runtimeSky.SetFloat("_SunIntensity", Mathf.Lerp(fromSunIntensity, to.sunIntensity, f));
             runtimeSky.SetColor("_GlowColor", Color.Lerp(fromGlow, to.glowColor, f));
             runtimeSky.SetFloat("_GlowAmount", Mathf.Lerp(fromGlowAmount, to.glowAmount, f));
+            runtimeSky.SetFloat("_StarAmount", Mathf.Lerp(fromStars, to.starAmount, f));
             RenderSettings.fogColor = Color.Lerp(fromFog, to.fogColor, f);
             RenderSettings.fogDensity = Mathf.Lerp(fromFogDensity, to.fogDensity, f);
             RenderSettings.ambientSkyColor = Color.Lerp(fromSky, to.ambientSky, f);

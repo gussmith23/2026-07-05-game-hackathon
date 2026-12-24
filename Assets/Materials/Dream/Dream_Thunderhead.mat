@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Dream_Thunderhead
+  m_Shader: {fileID: 4800000, guid: f0e974a1dfd054016b42a610da30da64, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Absorb: 0.03
+    - _BaseY: 4.0000005
+    - _BillowAmount: 0.15
+    - _BillowScale: 0.12
+    - _BillowSpeed: 0.25
+    - _Crevice: 0.7
+    - _EdgeSoft: 0.12
+    - _Glow: 1
+    - _RimAmount: 1.2
+    - _RimPower: 2.5
+    - _ThinBoost: 0.8
+    - _TopY: 105.250916
+    m_Colors:
+    - _LitColor: {r: 0.17, g: 0.19, b: 0.28, a: 1}
+    - _ShadeColor: {r: 0.03, g: 0.035, b: 0.059999965, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
