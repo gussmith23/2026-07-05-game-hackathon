@@ -1,0 +1,4 @@
+Lapping.wav, Outboard.wav, Dawn.wav
+  Generated for this project by a script (filtered noise and sine waves); no recordings used.
+  Lapping: water against the house. Outboard: the mailman's motor. Dawn: dripping and first birds.
+The rain is Assets/Audio/Dream/RainLoop.ogg (see that folder's SOURCES.txt).

@@ -94,6 +94,7 @@ Shader "Intro/CurvedLit"
 
             float4 Frag(Varyings IN) : SV_Target
             {
+                SectionClip(IN.positionWS);
                 float3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv).rgb * _BaseColor.rgb * IN.color.rgb;
                 float3 normalWS = normalize(IN.normalWS);
 
@@ -154,7 +155,13 @@ Shader "Intro/CurvedLit"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            float4 ShadowVert(Attributes IN) : SV_POSITION
+            struct ShadowVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+            };
+
+            ShadowVaryings ShadowVert(Attributes IN)
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
                 float3 positionWS = BendWorldPosition(TransformObjectToWorld(IN.positionOS.xyz), _Curvature.xy, _CurveOrigin.xy);
@@ -165,10 +172,17 @@ Shader "Intro/CurvedLit"
                 #else
                     positionCS.z = max(positionCS.z, UNITY_NEAR_CLIP_VALUE);
                 #endif
-                return positionCS;
+                ShadowVaryings OUT;
+                OUT.positionCS = positionCS;
+                OUT.positionWS = positionWS;
+                return OUT;
             }
 
-            float4 ShadowFrag() : SV_Target { return 0; }
+            float4 ShadowFrag(ShadowVaryings IN) : SV_Target
+            {
+                SectionClip(IN.positionWS);
+                return 0;
+            }
             ENDHLSL
         }
 
@@ -190,13 +204,26 @@ Shader "Intro/CurvedLit"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            float4 DepthVert(Attributes IN) : SV_POSITION
+            struct DepthVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+            };
+
+            DepthVaryings DepthVert(Attributes IN)
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
-                return TransformWorldToHClip(BendWorldPosition(TransformObjectToWorld(IN.positionOS.xyz), _Curvature.xy, _CurveOrigin.xy));
+                DepthVaryings OUT;
+                OUT.positionWS = BendWorldPosition(TransformObjectToWorld(IN.positionOS.xyz), _Curvature.xy, _CurveOrigin.xy);
+                OUT.positionCS = TransformWorldToHClip(OUT.positionWS);
+                return OUT;
             }
 
-            float4 DepthFrag() : SV_Target { return 0; }
+            float4 DepthFrag(DepthVaryings IN) : SV_Target
+            {
+                SectionClip(IN.positionWS);
+                return 0;
+            }
             ENDHLSL
         }
     }

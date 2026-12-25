@@ -42,4 +42,27 @@ public class PackageThrow : MonoBehaviour
 
         rb.angularVelocity = Random.insideUnitSphere * Random.Range(minSpin, maxSpin) * Mathf.Deg2Rad;
     }
+
+    // The same silly tumbling toss, but aimed: it comes down on the target after flightTime
+    // seconds however it spins (a longer flight is a higher lob).
+    public void ThrowTo(Vector3 fromPosition, Vector3 target, float flightTime)
+    {
+        transform.position = fromPosition;
+        transform.rotation = Random.rotation;
+        rb.isKinematic = false;
+        rb.linearVelocity = (target - fromPosition) / flightTime - 0.5f * flightTime * Physics.gravity;
+        rb.angularVelocity = Random.insideUnitSphere * Random.Range(minSpin, maxSpin) * Mathf.Deg2Rad;
+    }
+
+    // Stop it dead where it lies (or put it somewhere and stop it there).
+    public void Settle(Vector3? at = null)
+    {
+        if (at.HasValue) transform.SetPositionAndRotation(at.Value, Quaternion.identity);
+        if (!rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+        rb.isKinematic = true;
+    }
 }
