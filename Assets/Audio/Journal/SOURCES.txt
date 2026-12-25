@@ -1,0 +1,3 @@
+PageFlip.wav
+  Generated for this project by a script (shaped noise); no recordings used.
+The evening insects are Assets/Audio/Cameras/Crickets.wav (see that folder's SOURCES.txt).
