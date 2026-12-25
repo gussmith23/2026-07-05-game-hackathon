@@ -56,6 +56,8 @@ public class DreamSequence : MonoBehaviour
     public Transform flame;
 
     [Header("Impact")]
+    [Tooltip("Optional: the research station on the horizon, which fires as the rocket strikes.")]
+    public StationFiring station;
     public AudioSource clank;
     public ParticleSystem sparks;
     [Range(0f, 1f)] public float impactFlash = 0.8f;
@@ -188,6 +190,7 @@ public class DreamSequence : MonoBehaviour
             sparks.Play();
         }
         rocket.Tumble(bounceVelocity);
+        if (station != null) station.Fire();
 
         yield return new WaitForSeconds(silenceBeforeReveal);
 

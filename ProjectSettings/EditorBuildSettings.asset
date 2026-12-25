@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CameraScene.unity
     guid: c86a2ce3538254219aa95312601af9d6
+  - enabled: 1
+    path: Assets/Scenes/StationScene.unity
+    guid: 962467b74aa474e12a7730d29d3c5a97
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

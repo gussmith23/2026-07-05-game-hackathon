@@ -8747,6 +8747,94 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 919937794}
   m_Mesh: {fileID: 4566622619079548790, guid: 845b1bcfecd8c48ca9ffd1732f43976f, type: 3}
+--- !u!1001 &927535273
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 125
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2742482839978413651, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_Volume
+      value: 0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: soundDelay
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: burstAmount
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: glareAmount
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4533287641174713805, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_Name
+      value: ResearchStation
+      objectReference: {fileID: 0}
+    - target: {fileID: 8413902182691626896, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+--- !u!114 &927535274 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+  m_PrefabInstance: {fileID: 927535273}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06481c5c1af6341e6903260090d92317, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationFiring
 --- !u!1 &933785512
 GameObject:
   m_ObjectHideFlags: 0
@@ -8883,6 +8971,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3886738373657797467, guid: 87c5d2d1bfef94ee689412c3e5296371, type: 3}
       propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199575985488260160, guid: 87c5d2d1bfef94ee689412c3e5296371, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4506243265516765239, guid: 87c5d2d1bfef94ee689412c3e5296371, type: 3}
@@ -20016,6 +20108,7 @@ MonoBehaviour:
   cloudBase: 25
   cloudDeep: 36
   breakupDuration: 5
+  station: {fileID: 927535274}
   truck: {fileID: 1569929107}
   truckDriveToX: 30
   truckDriveDuration: 44
@@ -21688,3 +21781,4 @@ SceneRoots:
   - {fileID: 1294131264}
   - {fileID: 1518610423}
   - {fileID: 209496895}
+  - {fileID: 927535273}

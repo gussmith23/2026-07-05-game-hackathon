@@ -1,0 +1,5 @@
+Both sounds here were generated for this project by a short script (sine tones and noise);
+they are not recordings and carry no third-party licence.
+
+Hum.wav    low electrical hum, loops
+Fire.wav   the station firing: a whine that climbs four times, three volleys of cracks, a ringing tail

@@ -1504,6 +1504,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 206.66667
       objectReference: {fileID: 0}
+    - target: {fileID: 4199575985488260160, guid: 87c5d2d1bfef94ee689412c3e5296371, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5242092520765345341, guid: 87c5d2d1bfef94ee689412c3e5296371, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -8376,6 +8380,7 @@ MonoBehaviour:
   flameLight: {fileID: 814315492}
   flameBrightness: 9
   flame: {fileID: 542013576}
+  station: {fileID: 1957592284}
   clank: {fileID: 2115438517}
   sparks: {fileID: 0}
   impactFlash: 0.8
@@ -8593,6 +8598,134 @@ Transform:
   - {fileID: 1091508554}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1957592283
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -58
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133289115869465023, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2742482839978413651, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_Volume
+      value: 0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: pace
+      value: 2.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: fireSound
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: soundDelay
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: burstAmount
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: glareAmount
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: flashColor.g
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: flashColor.r
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: beaconColor.b
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: beaconColor.g
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: beaconColor.r
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: chargeColor.b
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: chargeColor.g
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: chargeColor.r
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4533287641174713805, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_Name
+      value: ResearchStation
+      objectReference: {fileID: 0}
+    - target: {fileID: 8413902182691626896, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+--- !u!114 &1957592284 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4495612841409849155, guid: d631dbbbdee5e42dbb1cfe60a0b9e6bd, type: 3}
+  m_PrefabInstance: {fileID: 1957592283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06481c5c1af6341e6903260090d92317, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationFiring
 --- !u!1 &1994850280
 GameObject:
   m_ObjectHideFlags: 0
@@ -9972,3 +10105,4 @@ SceneRoots:
   - {fileID: 1255264887}
   - {fileID: 1859932170}
   - {fileID: 1185133069}
+  - {fileID: 1957592283}

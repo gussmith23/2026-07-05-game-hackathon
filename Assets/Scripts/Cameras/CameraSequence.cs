@@ -55,6 +55,8 @@ public class CameraSequence : MonoBehaviour
     public float cloudDeep = 42f;
     [Tooltip("Seconds of static and dropouts before the phone settles on the last picture.")]
     public float breakupDuration = 5f;
+    [Tooltip("Optional: the research station on the horizon, which fires as the rocket enters the cloud.")]
+    public StationFiring station;
 
     [Header("The truck, passing while the rocket climbs")]
     public TruckSuspension truck;
@@ -132,6 +134,7 @@ public class CameraSequence : MonoBehaviour
 
         // In the cloud the link comes and goes, then it is gone; the last picture stays.
         if (staticSound != null) staticSound.Play();
+        if (station != null) station.Fire();
         for (float t = 0f; t < breakupDuration; t += Time.deltaTime)
         {
             float f = t / breakupDuration;
